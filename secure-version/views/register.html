@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register (Insecure)</title>
+  <link rel="stylesheet" href="/secure/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Register Securely</h1>
+
+  <form action="/secure/register" method="POST">
+    <input name="username" placeholder="Username" />
+    <input name="password" type="password" placeholder="Password" />
+    <button>Register</button>
+  </form>
+
+</div>
+</body>
+<script>
+  history.replaceState(null, "", location.href);
+</script>
+</html>

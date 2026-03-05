@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure vs Insecure Toggle Demo</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="toggle.css">
+</head>
+
+<body>
+
+<h1>Secure vs Insecure Demo — Toggle View</h1>
+
+<div class="toggle-box">
+  <span class="label-insecure">Insecure</span>
+
+  <label class="switch">
+    <input type="checkbox" id="modeToggle">
+    <span class="slider"></span>
+  </label>
+
+  <span class="label-secure">Secure</span>
+</div>
+
+<table id="linksTable"></table>
+
+<script>
+  const insecureLinks = `
+  <tr><th>Page</th><th>Insecure Version</th></tr>
+  <tr><td>Home</td><td><a href="/insecure/home">/insecure/home</a></td></tr>
+  <tr><td>Register</td><td><a href="/insecure/register">/insecure/register</a></td></tr>
+  <tr><td>Login</td><td><a href="/insecure/login">/insecure/login</a></td></tr>
+  <tr><td>Dashboard</td><td><a href="/insecure/dashboard">/insecure/dashboard</a></td></tr>
+  `;
+
+  const secureLinks = `
+  <tr><th>Page</th><th>Secure Version</th></tr>
+  <tr><td>Home</td><td><a href="/secure/home">/secure/home</a></td></tr>
+  <tr><td>Register</td><td><a href="/secure/register">/secure/register</a></td></tr>
+  <tr><td>Login</td><td><a href="/secure/login">/secure/login</a></td></tr>
+  <tr><td>Dashboard</td><td><a href="/secure/dashboard">/secure/dashboard</a></td></tr>
+  `;
+
+  const table = document.getElementById("linksTable");
+  const toggle = document.getElementById("modeToggle");
+
+  // Default: Show insecure
+  table.innerHTML = insecureLinks;
+
+  toggle.addEventListener("change", () => {
+    table.innerHTML = toggle.checked ? secureLinks : insecureLinks;
+  });
+</script>
+
+</body>
+</html>
